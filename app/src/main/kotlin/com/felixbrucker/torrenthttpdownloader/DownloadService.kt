@@ -551,6 +551,7 @@ class DownloadService : Service() {
     }
 
     private fun shutdown() {
+        notificationUpdateJob?.cancel()
         stopForeground(STOP_FOREGROUND_REMOVE)
         stopSelf()
     }
