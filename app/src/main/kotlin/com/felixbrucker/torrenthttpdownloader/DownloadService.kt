@@ -316,16 +316,16 @@ class DownloadService : Service() {
         val initialConfig = downloadRepository.getTasks().toNotificationConfig(
             providerSupportsPauseResume = provider.supports(ProviderFeature.PauseResume)
         )
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
             startForeground(
                 SERVICE_NOTIFICATION_ID,
                 getNotification(initialConfig),
-                ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC
+                ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE
             )
         } else {
             startForeground(
                 SERVICE_NOTIFICATION_ID,
-                getNotification(initialConfig),
+                getNotification(initialConfig)
             )
         }
     }
